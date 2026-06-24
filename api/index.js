@@ -5,6 +5,7 @@ const { setup } = require('../util/directory.js');
 const sqliteS3 = require('../util/sqliteS3.js');
 const sandbox = require('../util/sandbox.js');
 const readOnly = require('../util/readOnly.js');
+const analytics = require('../util/analytics.js');
 
 const pathToWP = '/tmp/wp';
 let initSqliteS3 = false;
@@ -93,3 +94,6 @@ if (process.env['SERVERLESSWP_DATA_SECRET']) {
     // Register the sandbox widget plugin.
     serverlesswp.registerPlugin(sandbox);
 }
+
+// Register Vercel Web Analytics plugin.
+serverlesswp.registerPlugin(analytics);
